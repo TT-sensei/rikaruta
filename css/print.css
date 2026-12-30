@@ -1,0 +1,231 @@
+/* ================= A4 Print Preview (On Screen) ================= */
+.screen-print {
+  gap: 10px;
+}
+
+.print-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.print-count-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.print-preview-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 6px 24px;
+  background: #cbd5e1;
+  border-radius: 14px;
+}
+
+.print-page {
+  width: 100%;
+  max-width: 794px; /* A4 portrait 96dpi width */
+  min-height: 1040px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 18px 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.print-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.print-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.print-torifuda,
+.print-yomifuda {
+  border: 1.5px dashed #475569;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 220px;
+}
+
+.print-torifuda-top,
+.print-yomifuda-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--domain-color, #334155);
+  padding-bottom: 4px;
+}
+
+.print-torifuda-art {
+  width: 120px;
+  height: 120px;
+  margin: 6px 0;
+}
+
+.print-torifuda-name {
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.print-torifuda-cat {
+  font-size: 11px;
+  color: #475569;
+}
+
+.print-yomifuda-text {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.65;
+  text-align: left;
+  width: 100%;
+  margin: auto 0;
+  padding: 10px 4px;
+}
+
+.print-yomifuda-id {
+  width: 100%;
+  text-align: right;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.print-table th,
+.print-table td {
+  border: 1px solid #94a3b8;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-table th {
+  background: #f1f5f9;
+  font-weight: 800;
+}
+
+.print-zukan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.print-zukan-item {
+  display: flex;
+  gap: 14px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.print-zukan-art {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+.print-zukan-body {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.print-zukan-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.print-zukan-meta {
+  font-size: 12px;
+  color: #475569;
+}
+
+.print-zukan-sub {
+  margin: 4px 0 0;
+}
+
+.print-empty {
+  padding: 32px;
+  font-weight: 700;
+}
+
+/* ================= Actual @media print (A4 Portrait) ================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body,
+  #app,
+  .screen-print {
+    width: auto;
+    height: auto;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #bg-canvas,
+  #fx-canvas,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-preview-stage {
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .print-page {
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    box-shadow: none;
+    padding: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
